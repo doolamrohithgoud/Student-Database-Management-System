@@ -1,11 +1,11 @@
 import streamlit as st
 import mysql.connector
-
+##here add your own local host useer to run locally
 def get_connection():
     return mysql.connector.connect(
         host="localhost",
         user="root",
-        password="123456",
+        password="******",
         database="test"
     )
 
@@ -92,4 +92,5 @@ elif choice == "Delete Student":
     if st.button("Delete"):
         delete_student(sid)
         st.success("🗑 Student deleted successfully!")
+
 
