@@ -1,7 +1,6 @@
 import streamlit as st
 import mysql.connector
 
-# ---------------- DB Connection -----------------
 def get_connection():
     return mysql.connector.connect(
         host="localhost",
@@ -10,7 +9,6 @@ def get_connection():
         database="test"
     )
 
-# ---------------- Add Student --------------------
 def add_student(name, marks):
     conn = get_connection()
     cur = conn.cursor()
@@ -18,7 +16,6 @@ def add_student(name, marks):
     conn.commit()
     conn.close()
 
-# ---------------- Fetch All -----------------------
 def fetch_all():
     conn = get_connection()
     cur = conn.cursor(dictionary=True)
@@ -27,7 +24,6 @@ def fetch_all():
     conn.close()
     return data
 
-# ---------------- Search by ID --------------------
 def search_student(student_id):
     conn = get_connection()
     cur = conn.cursor(dictionary=True)
@@ -36,7 +32,6 @@ def search_student(student_id):
     conn.close()
     return data
 
-# ---------------- Update Marks --------------------
 def update_marks(student_id, marks):
     conn = get_connection()
     cur = conn.cursor()
@@ -44,7 +39,6 @@ def update_marks(student_id, marks):
     conn.commit()
     conn.close()
 
-# ---------------- Delete Student ------------------
 def delete_student(student_id):
     conn = get_connection()
     cur = conn.cursor()
@@ -52,13 +46,11 @@ def delete_student(student_id):
     conn.commit()
     conn.close()
 
-# ---------------- STREAMLIT UI --------------------
 st.title("🎓 Student Database Management")
 
 menu = ["Add Student", "View Students", "Search Student", "Update Marks", "Delete Student"]
 choice = st.sidebar.selectbox("Select Action", menu)
 
-# ----------- ADD STUDENT ------------------------
 if choice == "Add Student":
     st.subheader("➕ Add Student")
     name = st.text_input("Enter Student Name")
@@ -68,13 +60,11 @@ if choice == "Add Student":
         add_student(name, marks)
         st.success(f"✔ {name} added successfully!")
 
-# ----------- VIEW ALL STUDENTS -------------------
 elif choice == "View Students":
     st.subheader("📋 All Students")
     data = fetch_all()
     st.table(data)
 
-# ----------- SEARCH STUDENT ----------------------
 elif choice == "Search Student":
     st.subheader("🔍 Search Student")
     sid = st.number_input("Enter Student ID", min_value=1)
@@ -86,7 +76,6 @@ elif choice == "Search Student":
         else:
             st.error("❌ Student not found!")
 
-# ----------- UPDATE MARKS ------------------------
 elif choice == "Update Marks":
     st.subheader("✏ Update Marks")
     sid = st.number_input("Enter Student ID", min_value=1)
@@ -96,7 +85,6 @@ elif choice == "Update Marks":
         update_marks(sid, marks)
         st.success("🔄 Marks updated successfully!")
 
-# ----------- DELETE STUDENT ----------------------
 elif choice == "Delete Student":
     st.subheader("🗑 Delete Student")
     sid = st.number_input("Enter Student ID", min_value=1)
@@ -104,3 +92,4 @@ elif choice == "Delete Student":
     if st.button("Delete"):
         delete_student(sid)
         st.success("🗑 Student deleted successfully!")
+
